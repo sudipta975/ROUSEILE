@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ROUSEILE – T-Shirts</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: "Poppins", sans-serif;
+      background: linear-gradient(135deg, #1a1a2e, #16213e);
+      color: #fff;
+      display: flex;
+    }
+
+    /* Sidebar */
+    .sidebar {
+      width: 220px;
+      background: #0f3460;
+      padding: 20px;
+      height: 100vh;
+      position: fixed;
+      top: 0;
+      left: 0;
+      box-shadow: 5px 0 15px rgba(0,0,0,0.5);
+      z-index: 100;
+    }
+
+    .sidebar h1 {
+      font-size: 1.6rem;
+      margin-bottom: 20px;
+      text-align: center;
+      color: #e94560;
+    }
+
+    .sidebar a {
+      display: block;
+      color: #fff;
+      text-decoration: none;
+      margin: 15px 0;
+      padding: 10px;
+      border-radius: 10px;
+      transition: 0.3s;
+      font-weight: 500;
+    }
+
+    .sidebar a:hover {
+      background: #e94560;
+      transform: translateX(5px);
+    }
+
+    /* Main content */
+    .content {
+      margin-left: 240px;
+      padding: 20px;
+      flex: 1;
+    }
+
+    section {
+      margin-bottom: 60px;
+    }
+
+    section h2 {
+      font-size: 2rem;
+      margin-bottom: 20px;
+      color: #e94560;
+      text-shadow: 0 0 10px rgba(233,69,96,0.8);
+    }
+
+    .scroll-container {
+      display: flex;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      gap: 20px;
+      padding-bottom: 10px;
+    }
+
+    .card {
+      flex: 0 0 auto;
+      width: 200px;
+      background: #1f4068;
+      border-radius: 20px;
+      padding: 15px;
+      box-shadow: 0 10px 20px rgba(0,0,0,0.5);
+      text-align: center;
+      cursor: pointer;
+      transition: transform 0.3s;
+      scroll-snap-align: start;
+    }
+
+    .card:hover {
+      transform: translateY(-10px) scale(1.05);
+    }
+
+    .card img {
+      width: 100%;
+      height: 220px;
+      object-fit: cover;
+      border-radius: 15px;
+      margin-bottom: 10px;
+    }
+
+    .price {
+      font-size: 1.2rem;
+      font-weight: bold;
+      color: #ffd369;
+    }
+
+    /* Modal */
+    .modal {
+      display: none;
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background: rgba(0,0,0,0.8);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 200;
+    }
+
+    .modal-content {
+      background: #0f3460;
+      padding: 30px;
+      border-radius: 20px;
+      text-align: center;
+      width: 300px;
+      animation: pop 0.4s ease;
+      box-shadow: 0 0 20px rgba(233,69,96,0.8);
+    }
+
+    .modal-content h3 {
+      margin-bottom: 20px;
+      color: #ffd369;
+    }
+
+    .modal-content button {
+      background: #e94560;
+      border: none;
+      padding: 10px 20px;
+      margin: 10px;
+      border-radius: 10px;
+      color: white;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .modal-content button:hover {
+      background: #ff5c78;
+      transform: scale(1.05);
+    }
+
+    @keyframes pop {
+      from { transform: scale(0.7); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .sidebar {
+        width: 180px;
+      }
+      .content {
+        margin-left: 200px;
+      }
+      .card {
+        width: 160px;
+      }
+      .card img {
+        height: 180px;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .sidebar {
+        position: fixed;
+        height: auto;
+        width: 100%;
+        display: flex;
+        justify-content: space-around;
+        padding: 10px;
+      }
+      .content {
+        margin-left: 0;
+        margin-top: 100px;
+      }
+      .card {
+        width: 140px;
+      }
+      .card img {
+        height: 160px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Sidebar -->
+  <div class="sidebar">
+    <h1>ROUSEILE</h1>
+    <a href="#affordable">Affordable</a>
+    <a href="#anime">Anime</a>
+    <a href="#motivational">Motivational</a>
+    <a href="#car">Car</a>
+    <a href="#football">Football</a>
+    <a href="#jersey">Jersey</a>
+  </div>
+
+  <!-- Main Content -->
+  <div class="content">
+
+    <!-- Affordable Section -->
+    <section id="affordable">
+      <h2>Affordable Collection – ₹250</h2>
+      <div class="scroll-container">
+        <div class="card"><img src="https://m.media-amazon.com/images/I/71deQmmADuL._AC_UL480_FMwebp_QL65_.jpg"><p class="price">₹250</p></div>
+        <div class="card"><img src="https://m.media-amazon.com/images/I/71lapooVGiL._AC_UL480_FMwebp_QL65_.jpg"><p class="price">₹250</p></div>
+        <div class="card"><img src="https://m.media-amazon.com/images/I/71CsRG-ZOuL._AC_UL480_FMwebp_QL65_.jpg"><p class="price">₹250</p></div>
+        <div class="card"><img src="https://m.media-amazon.com/images/I/71f7A-nMvlL._AC_UL480_FMwebp_QL65_.jpg"><p class="price">₹250</p></div>
+        <div class="card"><img src="https://m.media-amazon.com/images/I/61ujMsLNuyL._AC_UL480_FMwebp_QL65_.jpg"><p class="price">₹250</p></div>
+      </div>
+    </section>
+
+    <!-- Anime Section -->
+    <section id="anime">
+      <h2>Anime Collection – ₹300</h2>
+      <div class="scroll-container">
+        <div class="card"><img src="https://m.media-amazon.com/images/I/61i9AFjAwnL._AC_UL480_FMwebp_QL65_.jpg"><p class="price">₹300</p></div>
+        <div class="card"><img src="https://m.media-amazon.com/images/I/71K8HcZJg1L._AC_UL480_FMwebp_QL65_.jpg"><p class="price">₹300</p></div>
+        <div class="card"><img src="https://m.media-amazon.com/images/I/61z3WTzWeyL._AC_UL480_FMwebp_QL65_.jpg"><p class="price">₹300</p></div>
+        <div class="card"><img src="https://m.media-amazon.com/images/I/81wvnFiL2zL._AC_UL480_FMwebp_QL65_.jpg"><p class="price">₹300</p></div>
+        <div class="card"><img src="https://m.media-amazon.com/images/I/81Crhn41PwL._AC_UL480_FMwebp_QL65_.jpg"><p class="price">₹300</p></div>
+      </div>
+    </section>
+
+    <!-- Motivational Section -->
+    <section id="motivational">
+      <h2>Motivational Collection – ₹400</h2>
+      <div class="scroll-container">
+        <div class="card"><img src="https://m.media-amazon.com/images/I/81L+DB+E2UL._AC_UL480_FMwebp_QL65_.jpg"><p class="price">₹400</p></div>
+        <div class="card"><img src="https://m.media-amazon.com/images/I/71Pj8w8oEsL._AC_UL480_FMwebp_QL65_.jpg"><p class="price">₹400</p></div>
+        <div class="card"><img src="https://m.media-amazon.com/images/I/61N8rF8hPZL._AC_UL480_FMwebp_QL65_.jpg"><p class="price">₹400</p></div>
+        <div class="card"><img src="https://m.media-amazon.com/images/I/81kjX1qGlbL._AC_UL480_FMwebp_QL65_.jpg"><p class="price">₹400</p></div>
+        <div class="card"><img src="https://m.media-amazon.com/images/I/61q7fwhGbZL._AC_UL480_FMwebp_QL65_.jpg"><p class="price">₹400</p></div>
+      </div>
+    </section>
+
+    <!-- Car Section -->
+    <section id="car">
+      <h2>Car Collection – ₹350</h2>
+      <div class="scroll-container">
+        <div class="card"><img src="https://m.media-amazon.com/images/I/71V8qZF+0GL._AC_UL480_FMwebp_QL65_.jpg"><p class="price">₹350</p></div>
+        <div class="card"><img src="https://m.media-amazon.com/images/I/71LWtIMBMOL._AC_UL480_FMwebp_QL65_.jpg"><p class="price">₹350</p></div>
+        <div class="card"><img src="https://m.media-amazon.com/images/I/61YqkF1fq7L._AC_UL480_FMwebp_QL65_.jpg"><p class="price">₹350</p></div>
+        <div class="card"><img src="https://m.media-amazon.com/images/I/81au1Vddg2L._AC_UL480_FMwebp_QL65_.jpg"><p class="price">₹350</p></div>
+        <div class="card"><img src="https://m.media-amazon.com/images/I/71ZLybbV+4L._AC_UL480_FMwebp_QL65_.jpg"><p class="price">₹350</p></div>
+      </div>
+    </section>
+
+    <!-- Football Section -->
+    <section id="football">
+      <h2>Football Collection – ₹350</h2>
+      <div class="scroll-container">
+        <div class="card"><img src="https://m.media-amazon.com/images/I/81PHTzuJDO.thumb.jpg"><p class="price">₹350</p></div>
+        <div class="card"><img src="https://m.media-amazon.com/images/I/71Rn5p7r1oL._AC_UL480_FMwebp_QL65_.jpg"><p class="price">₹350</p></div>
+        <div class="card"><img src="https://m.media-amazon.com/images/I/81dMxOvW1LL._AC_UL480_FMwebp_QL65_.jpg"><p class="price">₹350</p></div>
+        <div class="card"><img src="https://m.media-amazon.com/images/I/61Lhsn9dQPL._AC_UL480_FMwebp_QL65_.jpg"><p class="price">₹350</p></div>
+        <div class="card"><img src="https://m.media-amazon.com/images/I/81eoQK1W5mL._AC_UL480_FMwebp_QL65_.jpg"><p class="price">₹350</p></div>
+      </div>
+    </section>
+
+    <!-- Jersey Section -->
+    <section id="jersey">
+      <h2>Jersey Collection – ₹350</h2>
+      <div class="scroll-container">
+        <div class="card"><img src="https://m.media-amazon.com/images/I/81s5KZb0QYL._AC_UL480_FMwebp_QL65_.jpg"><p class="price">₹350</p></div>
+        <div class="card"><img src="https://m.media-amazon.com/images/I/71uXOcVt02L._AC_UL480_FMwebp_QL65_.jpg"><p class="price">₹350</p></div>
+        <div class="card"><img src="https://m.media-amazon.com/images/I/61LpdikmRNL._AC_UL480_FMwebp_QL65_.jpg"><p class="price">₹350</p></div>
+        <div class="card"><img src="https://m.media-amazon.com/images/I/81yP1LE6NfL._AC_UL480_FMwebp_QL65_.jpg"><p class="price">₹350</p></div>
+        <div class="card"><img src="https://m.media-amazon.com/images/I/81K8G5Z6V-L._AC_UL480_FMwebp_QL65_.jpg"><p class="price">₹350</p></div>
+      </div>
+    </section>
+
+  </div>
+
+  <!-- Modal -->
+  <div class="modal" id="purchaseModal">
+    <div class="modal-content">
+      <h3>Buy this T-Shirt?</h3>
+      <button onclick="closeModal()">Cancel</button>
+      <button onclick="alert('Purchased Successfully!')">Purchase</button>
+    </div>
+  </div>
+
+  <script>
+    // Double click to open modal
+    document.querySelectorAll(".card").forEach(card => {
+      card.addEventListener("dblclick", () => {
+        document.getElementById("purchaseModal").style.display = "flex";
+      });
+    });
+
+    function closeModal() {
+      document.getElementById("purchaseModal").style.display = "none";
+    }
+
+    // Close modal when clicking outside
+    window.onclick = function(e) {
+      if (e.target.classList.contains("modal")) {
+        closeModal();
+      }
+    }
+  </script>
+</body>
+</html>
